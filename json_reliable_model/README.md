@@ -1,81 +1,70 @@
-# Reliable JSON Model Output
+# Reliable JSON Model
 
-A small Python example that asks an AI model for structured JSON, validates the
-response, and retries with repair instructions if validation fails.
+## Project Description
+Reliable JSON Model is a Python-based application that uses Google's Gemini AI to generate structured JSON responses. It validates the generated JSON using Pydantic and attempts to repair invalid responses.
 
-## What it demonstrates
+## Technologies Used
+- Python
+- Google Gemini API
+- Pydantic
+- JSON
+- Python-dotenv
+- Pytest
 
-1. **Schema:** `RESULT_SCHEMA` is sent to the OpenAI Responses API using strict
-   JSON Schema output mode.
-2. **Typed validation:** Pydantic's `TaskResult` checks required fields, types,
-   allowed priority values, and string/list length constraints.
-3. **Retry/repair:** Invalid JSON or data is rejected. The next attempt includes
-   the invalid output and validation error so the model can repair it.
-4. **Safe failure:** The function returns a `TaskResult` only after validation.
-   If every attempt fails, it raises an error rather than returning bad data.
+## Project Structure
+- `main.py` – Main application code.
+- `tests/` – Contains test cases.
+- `.env.example` – Example environment configuration.
+- `requirements.txt` – Required Python packages.
+- `.gitignore` – Files excluded from GitHub.
 
-## Requirements
+## Installation
 
-- Python 3.10+
-- An OpenAI API key
+1. Clone the repository:
 
-## Run locally
+   `git clone YOUR_GITHUB_REPOSITORY_LINK`
 
-```bash
-python -m venv .venv
-# Windows:
-.venv\Scripts\activate
-# macOS/Linux:
-source .venv/bin/activate
+2. Open the project folder:
 
-pip install -r requirements.txt
-```
+   `cd reliable-json-model`
 
-Copy `.env.example` to `.env` and add your API key:
+3. Install dependencies:
 
-```env
-OPENAI_API_KEY=your_real_api_key
-OPENAI_MODEL=gpt-4.1-mini
-```
+   `pip install -r requirements.txt`
 
-Run:
+## API Configuration
 
-```bash
-python main.py "Create a task plan for preparing a college presentation"
-```
+1. Create a `.env` file in the project folder.
+2. Add your Gemini API credentials:
 
-The program prints validated JSON. You can change the model with
-`OPENAI_MODEL` or `--model`, and change retry count with `--attempts`.
+   `GEMINI_API_KEY=your_api_key_here`
 
-## Run tests (no API key required)
+   `GEMINI_MODEL=gemini-3.5-flash`
 
-```bash
-pytest -q
-```
+3. Replace the placeholder with your actual Gemini API key.
 
-The tests use a fake model to check successful validation, retry/repair, and
-rejection after repeated invalid output.
 
-## Design decision
+## How to Run
 
-The model is asked for strict JSON Schema output, but the application still
-validates independently with Pydantic. Model-side formatting reduces errors;
-application-side validation is the final gate. "Always valid" means invalid
-data is never returned: if the model cannot produce valid data within the
-configured attempts, the function raises an exception.
+Execute the following command:
 
-## GitHub submission
+`python main.py "Create a task plan for a college presentation"`
 
-Create a **public** GitHub repository, then from this folder run:
+The application generates JSON output and validates it using Pydantic.
 
-```bash
-git init
-git add .
-git commit -m "Build reliable schema-validated JSON output"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/repository-name.git
-git push -u origin main
-```
+## Output
+
+The application produces structured JSON containing:
+- Title
+- Summary
+- Priority
+- Tags
+
+The generated response is validated before being displayed.
+
+## Author
+
+sunayana sahu
 
 Open the repository link in a private/incognito browser window to confirm it is
 public before submitting.
