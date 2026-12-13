@@ -66,5 +66,3 @@ The generated response is validated before being displayed.
 
 sunayana sahu
 
-Open the repository link in a private/incognito browser window to confirm it is
-public before submitting.
